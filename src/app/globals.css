@@ -1,26 +1,63 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --nike-black: #111111;
+  --nike-grey: #707072;
+  --nike-light: #f5f5f5;
+  --nike-border: #e5e5e5;
+  --nike-white: #ffffff;
+  --nike-volt: #d4ff00;
+  --background: #f5f5f5;
+  --foreground: #111111;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-nike-black: var(--nike-black);
+  --color-nike-grey: var(--nike-grey);
+  --color-nike-light: var(--nike-light);
+  --color-nike-border: var(--nike-border);
+  --color-nike-volt: var(--nike-volt);
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 280ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in {
+    animation: none;
+  }
+}
+
+/* Nike-style sold-out diagonal across the size cell */
+.size-sold-out-slash {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top right,
+    transparent calc(50% - 0.6px),
+    #cacacb calc(50% - 0.6px),
+    #cacacb calc(50% + 0.6px),
+    transparent calc(50% + 0.6px)
+  );
 }

@@ -1,12 +1,17 @@
 {
-  "name": "web",
-  "version": "0.1.0",
+  "name": "pegasus-43-phone-shoe-page",
+  "version": "1.0.0",
   "private": true,
+  "description": "Nike Pegasus 43 phone product page — Next.js + Tailwind, 375px PDP with full size grid.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=20"
   },
   "dependencies": {
     "next": "16.4.6",

@@ -1,0 +1,62 @@
+"use client";
+
+import type { SizeSku } from "@/types/size";
+import { cn } from "@/lib/cn";
+import { isLowStock, isSoldOut } from "@/lib/stock";
+
+type SizeGridProps = {
+  sizes: SizeSku[];
+  selectedSku: string | null;
+  onSelect: (sku: string) => void;
+};
+
+export default function SizeGrid({
+  sizes,
+  selectedSku,
+  onSelect,
+}: SizeGridProps) {
+  return (
+    <section className="px-6 pt-5">
+      <div className="mb-3.5 flex items-baseline justify-between">
+        <h2 className="text-base font-medium">Select Size</h2>
+        <button
+          type="button"
+          className="text-sm text-nike-black underline decoration-nike-black/40 underline-offset-4"
+        >
+          Size Guide
+        </button>
+      </div>
+
+      <div className="grid grid-cols-3 gap-2">
+        {sizes.map((size) => {
+          const soldOut = isSoldOut(size);
+          const lowStock = isLowStock(size);
+          const isSelected = selectedSku === size.sku;
+
+          return (
+            <button
+              key={size.sku}
+              type="button"
+              onClick={() => onSelect(size.sku)}
+              aria-pressed={isSelected}
+              aria-label={`${size.size_label}${soldOut ? ", sold out" : lowStock ? ", low stock" : ""}`}
+              className={cn(
+                "relative flex min-h-12 items-center justify-center overflow-hidden border px-1 py-2.5 text-center",
+                "text-xs leading-tight font-medium tracking-tight",
+                soldOut
+                  ? "border-nike-border bg-white text-nike-grey/60"
+                  : "border-transparent bg-nike-light text-nike-black hover:border-nike-black",
+                isSelected && "border-nike-black bg-white",
+              )}
+            >
+              <span className="relative z-1 px-0.5">{size.size_label}</span>
+              {soldOut ? (
+                <span aria-hidden className="size-sold-out-slash" />
+              ) : null}
+            </button>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
