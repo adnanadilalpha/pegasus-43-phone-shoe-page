@@ -50,7 +50,9 @@ Trace prompt (Chrome DevTools MCP, Slow 4G + 4× CPU): [`docs/SLOW_4G_PHONE_TRAC
 
 **Live:** https://pegasus-43-phone-shoe-page.vercel.app  
 **Stock source:** Pegasus Size and Stock Snapshot, 8 December 2026  
-**Latest mobile Lighthouse:** [`docs/lighthouse/mobile-summary.md`](docs/lighthouse/mobile-summary.md) (score **90**, CLS **0**)
+**Latest mobile Lighthouse:** [`docs/lighthouse/mobile-summary.md`](docs/lighthouse/mobile-summary.md) (score **90**)  
+
+**Layout shift (CLS): `0`** — the size grid stays still from first paint to fully loaded on Slow 4G mobile (meets `size_grid_shift_px_max: 0`).
 
 ## Data
 

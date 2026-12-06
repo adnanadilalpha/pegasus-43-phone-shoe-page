@@ -24,7 +24,7 @@ export function getCtaState(selected: SizeSku | null): {
 export function getShippingNote(selected: SizeSku | null): string {
   if (!selected) return "Free Shipping & 60-Day Free Returns";
   if (isSoldOut(selected)) {
-    return "Sold out — Notify Me when this size is back.";
+    return "This size is sold out — tap Notify Me to get an alert when it’s back.";
   }
   if (isLowStock(selected)) {
     return "Just a few left in this size.";
