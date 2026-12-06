@@ -16,7 +16,7 @@ export function getCtaState(selected: SizeSku | null): {
     return { label: "Select a Size", disabled: true };
   }
   if (isSoldOut(selected)) {
-    return { label: "Notify Me", disabled: false };
+    return { label: "Notify Me When Back", disabled: false };
   }
   return { label: "Add to Bag", disabled: false };
 }
@@ -24,7 +24,7 @@ export function getCtaState(selected: SizeSku | null): {
 export function getShippingNote(selected: SizeSku | null): string {
   if (!selected) return "Free Shipping & 60-Day Free Returns";
   if (isSoldOut(selected)) {
-    return "This size is sold out — tap Notify Me to get an alert when it’s back.";
+    return `Sold out in ${selected.size_label} — tap below for a back-in-stock alert.`;
   }
   if (isLowStock(selected)) {
     return "Just a few left in this size.";

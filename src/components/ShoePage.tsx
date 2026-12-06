@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { SizeSku } from "@/types/size";
-import { getCtaState, getShippingNote } from "@/lib/stock";
+import { getCtaState, getShippingNote, isSoldOut } from "@/lib/stock";
 import ProductGallery from "./ProductGallery";
 import SizeGrid from "./SizeGrid";
 import { HeartIcon, Star } from "./icons";
@@ -15,17 +15,34 @@ export default function ShoePage({ sizes }: ShoePageProps) {
   const product = sizes[0];
   const ordered = [...sizes].sort((a, b) => a.display_order - b.display_order);
   const [selectedSku, setSelectedSku] = useState<string | null>(null);
+  const [alertMessage, setAlertMessage] = useState<string | null>(null);
 
   const selected = ordered.find((s) => s.sku === selectedSku) ?? null;
   const cta = getCtaState(selected);
 
+  useEffect(() => {
+    if (!alertMessage) return;
+    const timer = window.setTimeout(() => setAlertMessage(null), 3500);
+    return () => window.clearTimeout(timer);
+  }, [alertMessage]);
+
+  const handleCta = () => {
+    if (!selected) return;
+    if (isSoldOut(selected)) {
+      setAlertMessage(
+        `Back-in-stock alert set for ${selected.size_label}. We’ll email you when it’s available.`,
+      );
+      return;
+    }
+    setAlertMessage(`${selected.size_label} added to bag.`);
+  };
+
   return (
     <div className="min-h-dvh bg-nike-light">
-      <main className="mx-auto w-full max-w-93.75 bg-white text-nike-black">
+      <main className="relative mx-auto w-full max-w-93.75 bg-white pb-28 text-nike-black">
         <ProductGallery />
 
         <section className="px-6 pt-6">
-          {/* Fixed-height identity + price so late text/font cannot push the size grid */}
           <div className="flex h-22 flex-col justify-center overflow-hidden">
             <p className="text-sm leading-none text-nike-grey">
               Men&apos;s Road Running Shoes
@@ -62,29 +79,12 @@ export default function ShoePage({ sizes }: ShoePageProps) {
           onSelect={setSelectedSku}
         />
 
-        <section className="px-6 pt-5">
-          <div className="flex gap-2">
-            <button
-              type="button"
-              disabled={cta.disabled}
-              className="h-15 flex-1 rounded-full bg-nike-black text-base font-medium text-white transition-opacity enabled:active:opacity-80 disabled:bg-nike-border disabled:text-nike-grey"
-            >
-              {cta.label}
-            </button>
-            <button
-              type="button"
-              aria-label="Favorite"
-              className="flex h-15 w-15 shrink-0 items-center justify-center rounded-full border border-nike-border"
-            >
-              <HeartIcon />
-            </button>
-          </div>
-          <p className="mt-3 text-center text-xs leading-5 text-nike-grey">
-            {getShippingNote(selected)}
-          </p>
-        </section>
+        {/* Spacer note under grid — sticky bar carries the real CTA */}
+        <p className="px-6 pt-4 pb-2 text-center text-xs leading-5 text-nike-grey">
+          {getShippingNote(selected)}
+        </p>
 
-        <section className="mt-6 border-t border-nike-border px-6 py-8">
+        <section className="mt-4 border-t border-nike-border px-6 py-8">
           <h2 className="text-xl leading-6 font-medium tracking-tight">
             Responsive daily miles
           </h2>
@@ -153,6 +153,35 @@ export default function ShoePage({ sizes }: ShoePageProps) {
             </li>
           </ul>
         </section>
+
+        {/* Sticky buy / notify bar — always on screen after picking a size */}
+        <div className="fixed bottom-0 left-1/2 z-10 w-full max-w-93.75 -translate-x-1/2 border-t border-nike-border bg-white/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-sm">
+          {alertMessage ? (
+            <p
+              role="status"
+              className="mb-2 rounded-md bg-nike-light px-3 py-2 text-center text-xs leading-5 text-nike-black"
+            >
+              {alertMessage}
+            </p>
+          ) : null}
+          <div className="flex gap-2">
+            <button
+              type="button"
+              disabled={cta.disabled}
+              onClick={handleCta}
+              className="h-15 flex-1 rounded-full bg-nike-black text-base font-medium text-white transition-opacity enabled:active:opacity-80 disabled:bg-nike-border disabled:text-nike-grey"
+            >
+              {cta.label}
+            </button>
+            <button
+              type="button"
+              aria-label="Favorite"
+              className="flex h-15 w-15 shrink-0 items-center justify-center rounded-full border border-nike-border bg-white"
+            >
+              <HeartIcon />
+            </button>
+          </div>
+        </div>
       </main>
     </div>
   );
