@@ -48,6 +48,10 @@ Repo-root [`speed-budget.json`](speed-budget.json) — required by Diego’s mob
 
 Trace prompt (Chrome DevTools MCP, Slow 4G + 4× CPU): [`docs/SLOW_4G_PHONE_TRACE_PROMPT.md`](docs/SLOW_4G_PHONE_TRACE_PROMPT.md)
 
+**Live:** https://pegasus-43-phone-shoe-page.vercel.app  
+**Stock source:** Pegasus Size and Stock Snapshot, 8 December 2026  
+**Latest mobile Lighthouse:** [`docs/lighthouse/mobile-summary.md`](docs/lighthouse/mobile-summary.md) (score **90**, CLS **0**)
+
 ## Data
 
 - Live sizes: [`src/data/sizes.json`](src/data/sizes.json)
