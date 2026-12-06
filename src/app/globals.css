@@ -29,6 +29,15 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Avoid late font swap reflow above the size grid */
+@font-face {
+  font-family: "Helvetica Neue";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: optional;
+  src: local("Helvetica Neue"), local("Helvetica"), local("Arial");
+}
+
 @keyframes fade-in {
   from {
     opacity: 0;

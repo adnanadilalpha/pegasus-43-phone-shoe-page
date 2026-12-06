@@ -16,7 +16,10 @@ export default function ProductGallery() {
   const shot = PRODUCT_GALLERY[photoIndex];
 
   return (
-    <section className="relative h-[375px] w-full overflow-hidden bg-nike-light">
+    <section
+      data-testid="main-photo"
+      className="relative h-93.75 w-full overflow-hidden bg-nike-light"
+    >
       <Image
         key={shot.src}
         src={shot.src}

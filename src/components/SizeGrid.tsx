@@ -16,7 +16,7 @@ export default function SizeGrid({
   onSelect,
 }: SizeGridProps) {
   return (
-    <section className="px-6 pt-5">
+    <section data-testid="size-grid" className="px-6 pt-5">
       <div className="mb-3.5 flex items-baseline justify-between">
         <h2 className="text-base font-medium">Select Size</h2>
         <button
@@ -37,11 +37,12 @@ export default function SizeGrid({
             <button
               key={size.sku}
               type="button"
+              data-testid={soldOut ? "size-button-sold-out" : "size-button"}
               onClick={() => onSelect(size.sku)}
               aria-pressed={isSelected}
               aria-label={`${size.size_label}${soldOut ? ", sold out" : lowStock ? ", low stock" : ""}`}
               className={cn(
-                "relative flex min-h-12 items-center justify-center overflow-hidden border px-1 py-2.5 text-center",
+                "relative flex min-h-11 items-center justify-center overflow-hidden border px-1 py-2.5 text-center",
                 "text-xs leading-tight font-medium tracking-tight",
                 soldOut
                   ? "border-nike-border bg-white text-nike-grey/60"

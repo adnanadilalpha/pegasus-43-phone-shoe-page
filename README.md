@@ -36,6 +36,18 @@ Open [http://localhost:3000](http://localhost:3000).
 | `npm run lint` | ESLint |
 | `npm run typecheck` | TypeScript check |
 
+## Speed budget (Slow 4G launch check)
+
+Repo-root [`speed-budget.json`](speed-budget.json) — required by Diego’s mobile check profile:
+
+| Key | Value | Meaning |
+|-----|-------|---------|
+| `performance_score_min` | `90` | Lighthouse mobile performance ≥ 90 |
+| `size_grid_shift_px_max` | `0` | Size grid must not move vertically |
+| `size_button_min_px` | `44` | Every size button (incl. sold out) ≥ 44×44 |
+
+Trace prompt (Chrome DevTools MCP, Slow 4G + 4× CPU): [`docs/SLOW_4G_PHONE_TRACE_PROMPT.md`](docs/SLOW_4G_PHONE_TRACE_PROMPT.md)
+
 ## Data
 
 - Live sizes: [`src/data/sizes.json`](src/data/sizes.json)
@@ -44,12 +56,13 @@ Open [http://localhost:3000](http://localhost:3000).
 ## Project structure
 
 ```
+speed-budget.json   # Launch check limits
 src/
-  app/           # Next.js routes + global styles
-  components/    # ShoePage, ProductGallery, SizeGrid
-  data/          # sizes.json, gallery config
-  lib/           # stock helpers, cn()
-  types/         # SizeSku types
-public/          # Product images
-docs/            # Plan + original stock list
+  app/              # Next.js routes + global styles
+  components/       # ShoePage, ProductGallery, SizeGrid
+  data/             # sizes.json, gallery config
+  lib/              # stock helpers, cn()
+  types/            # SizeSku types
+public/             # Product images
+docs/               # Plan, stock list, Slow 4G trace prompt
 ```

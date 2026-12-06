@@ -25,15 +25,21 @@ export default function ShoePage({ sizes }: ShoePageProps) {
         <ProductGallery />
 
         <section className="px-6 pt-6">
-          <p className="text-sm leading-none text-nike-grey">
-            Men&apos;s Road Running Shoes
-          </p>
-          <h1 className="mt-1.5 text-[28px] leading-8 font-medium tracking-tight">
-            {product.product_name}
-          </h1>
-          <p className="mt-1.5 text-base font-medium tabular-nums">
-            ${product.price.toFixed(0)}
-          </p>
+          {/* Fixed-height identity + price so late text/font cannot push the size grid */}
+          <div className="flex h-22 flex-col justify-center overflow-hidden">
+            <p className="text-sm leading-none text-nike-grey">
+              Men&apos;s Road Running Shoes
+            </p>
+            <h1 className="mt-1.5 truncate text-[28px] leading-8 font-medium tracking-tight">
+              {product.product_name}
+            </h1>
+            <p
+              data-testid="price"
+              className="mt-1.5 h-6 text-base leading-6 font-medium tabular-nums"
+            >
+              ${product.price.toFixed(0)}
+            </p>
+          </div>
 
           <div className="mt-5 flex items-center gap-3.5 border-b border-nike-border pb-6">
             <span
